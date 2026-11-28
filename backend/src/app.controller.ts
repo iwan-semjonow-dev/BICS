@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  ParseIntPipe,
+} from '@nestjs/common';
 import { AppService } from './app.service';
 
 @Controller()
@@ -18,5 +26,13 @@ export class AppController {
   @Post('transactions')
   createTransactions(@Body() data: unknown) {
     return this.appService.createTransaction(data);
+  }
+
+  @Patch('transactions/:id')
+  updateTransaction(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() data: unknown,
+  ) {
+    return this.appService.updateTransaction(id, data);
   }
 }
