@@ -5,14 +5,15 @@ export type TransactionFormData = Omit<Transaction, "id" | "operation_date">;
 
 type TransactionFormProps = {
     onAddTransaction: (data: TransactionFormData) => Promise<void>;
+    selectedTransaction: Transaction | undefined;
 };
 
-function TransactionForm({ onAddTransaction }: TransactionFormProps) {
+function TransactionForm({ onAddTransaction, selectedTransaction }: TransactionFormProps) {
 
-    const [title, setTitle] = useState("");
-    const [amount, setAmount] = useState("");
-    const [category, setCategory] = useState<Exclude<Transaction["zone"], null> | "">("");
-    const [type, setType] = useState<Transaction["type"] | "">("");
+    const [title, setTitle] = useState(selectedTransaction?.title ?? "");
+    const [amount, setAmount] = useState(selectedTransaction ? (selectedTransaction.amount_cents / 100).toFixed(2) : "");
+    const [category, setCategory] = useState<Exclude<Transaction["zone"], null> | "">(selectedTransaction?.zone ?? "");
+    const [type, setType] = useState<Transaction["type"] | "">(selectedTransaction?.type ?? "");
     const [titleError, setTitleError] = useState("");
     const [categoryError, setCategoryError] = useState("");
     const [amountError, setAmountError] = useState("");
@@ -104,6 +105,9 @@ function TransactionForm({ onAddTransaction }: TransactionFormProps) {
     }
 
     return (<>
+
+        {selectedTransaction && <p>Дата операции: {selectedTransaction.operation_date}</p>}
+
         <input
             type="text"
             placeholder="Название покупки"

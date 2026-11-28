@@ -11,9 +11,10 @@ export type Transaction = {
 
 type TransactionsProps = {
     transactions: Transaction[];
+    onSelectTransaction: (id: number) => void;
 }
 
-function Transactions({ transactions }: TransactionsProps) {
+function Transactions({ transactions, onSelectTransaction }: TransactionsProps) {
     return (
         <section className="transactions">
             <h2>Транзакции</h2>
@@ -24,6 +25,7 @@ function Transactions({ transactions }: TransactionsProps) {
                         <span className="transaction-category">
                             {transaction.zone}
                         </span>
+                        <button onClick={() => onSelectTransaction(transaction.id)}>Редактировать</button>
                     </div>
                     <span className={`transaction-amount--${transaction.type}`}>
                         {transaction.type === "income" ? "+" : "-"}

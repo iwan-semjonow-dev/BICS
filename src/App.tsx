@@ -15,6 +15,8 @@ function App() {
 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
+  const [selectedTransactionId, setSelectedTransactionId] = useState<number | null>(null);
+
   const [loadError, setLoadError] = useState("");
 
   const [isLoadingTransactions, setIsLoadingTransactions] = useState(true);
@@ -102,6 +104,8 @@ useEffect(() => {
     loadTransactions();
   }, []);
 
+  const selectedTransaction = transactions.find((transaction) => transaction.id === selectedTransactionId);
+
   return (
     <div className="app">
       <Header />
@@ -112,13 +116,13 @@ useEffect(() => {
       </div>
       <ExpenseStructure expenses={expenseSummaries} />
 
-      <TransactionForm onAddTransaction={handleAddTransaction} />
+      <TransactionForm key={selectedTransaction?.id ?? "new"} onAddTransaction={handleAddTransaction} selectedTransaction={selectedTransaction} />
 
       {isLoadingTransactions && <p role="status">Загружаем транзакции...</p>}
 
       {loadError && <p role="alert">{loadError}</p>}
 
-      <Transactions transactions={transactions} />
+      <Transactions transactions={transactions} onSelectTransaction={setSelectedTransactionId} />
 
       <p>{serverMessage}</p>
       <button onClick={checkServer}> Проверить сервер </button>
